@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ companyData }) => {
           className="shrink-0"
           aria-label={`${resolvedCompany.name} – Strona główna`}
         >
-          <BrandMark subtitle="USŁUGI DLA PRZEMYSŁU" />
+          <BrandMark />
         </a>
 
         {/* Desktop Menu */}

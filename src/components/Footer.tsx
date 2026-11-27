@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ companyData }) => {
               className="mb-4 inline-block w-fit"
               aria-label={`${resolvedCompany.name} – Strona główna`}
             >
-              <BrandMark subtitle="USŁUGI DLA PRZEMYSŁU" />
+              <BrandMark />
             </a>
 
             <p className="text-sm text-gray-300 leading-relaxed mb-6">

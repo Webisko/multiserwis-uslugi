@@ -1,4 +1,6 @@
 import React from 'react';
+import { LOGOTYPE_VIEWBOX, LOGOTYPE_LETTERS_PATH, LOGOTYPE_ORANGE_BAR_PATH } from './brandmark-paths';
+import { company } from '../data/company';
 
 export const MultiSerwisEmblem: React.FC<{ className?: string; stroke?: string }> = ({
   className = 'w-full h-full',
@@ -89,30 +91,89 @@ export const MultiSerwisEmblem: React.FC<{ className?: string; stroke?: string }
 interface BrandMarkProps {
   className?: string;
   subtitle?: string;
+  variant?: 'dark' | 'light';
+  showSubtitle?: boolean;
 }
 
 export const BrandMark: React.FC<BrandMarkProps> = ({
   className = '',
-  subtitle = 'PROFESJONALNE USŁUGI',
+  subtitle,
+  variant = 'dark',
+  showSubtitle = true,
 }) => {
+  const isDark = variant === 'dark';
+  const basePath = company.links.basePath ?? '';
+
   return (
-    <div className={`flex items-center gap-3 group shrink-0 ${className}`}>
-      <div className="w-11 h-11 bg-industrial-accent rounded-xl flex items-center justify-center p-2 shadow-lg shadow-amber-500/20 shrink-0 transform group-hover:scale-105 transition-transform duration-300">
-        <div className="w-full h-full flex items-center justify-center">
-          <MultiSerwisEmblem className="w-full h-full" stroke="#ffffff" />
-        </div>
+    <div className={`flex items-center gap-3 sm:gap-3.5 group shrink-0 ${className}`}>
+      {/* 3D Sygnet Emblem */}
+      <div className="relative shrink-0 flex items-center justify-center">
+        <picture className="shrink-0 flex items-center justify-center">
+          <source srcSet={`${basePath}/images/logo-sygnet-3d.webp`} type="image/webp" />
+          <img
+            src={`${basePath}/images/logo-sygnet-3d.png`}
+            alt="Multiserwis logo"
+            width={48}
+            height={48}
+            className="w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 object-contain drop-shadow-md transform group-hover:scale-105 transition-transform duration-300"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
       </div>
-      <div className="flex flex-col justify-center">
-        <span
-          className="text-xl sm:text-2xl font-black text-white leading-none tracking-tight whitespace-nowrap font-sans"
-        >
-          MULTI<span className="text-industrial-accent">SERWIS</span>
-        </span>
-        <span
-          className="text-[9.5px] sm:text-[11px] text-slate-300 font-semibold tracking-[0.2em] uppercase leading-none mt-1 font-sans"
-        >
-          {subtitle}
-        </span>
+
+      {/* Logotype MULTISERWIS & Claim */}
+      <div className="flex flex-col justify-center select-none">
+        {/* MULTISERWIS Vector Wordmark */}
+        <div className="h-5 sm:h-5.5 md:h-6 w-auto flex items-center">
+          <svg
+            viewBox={LOGOTYPE_VIEWBOX}
+            className={`h-full w-auto max-w-[190px] sm:max-w-[230px] md:max-w-[260px] ${
+              isDark ? 'text-white' : 'text-[#012451]'
+            }`}
+            fill="none"
+            aria-label="MULTISERWIS"
+            role="img"
+          >
+            <path d={LOGOTYPE_LETTERS_PATH} fill="currentColor" fillRule="evenodd" />
+            <path d={LOGOTYPE_ORANGE_BAR_PATH} fill="#f36212" fillRule="evenodd" />
+          </svg>
+        </div>
+
+        {/* Claim / Subtitle */}
+        {showSubtitle && (
+          <div className="flex items-center gap-1 sm:gap-1.5 mt-1 leading-none">
+            {subtitle ? (
+              <span
+                className={`text-[8px] sm:text-[9.5px] font-bold tracking-[0.16em] uppercase leading-none font-sans ${
+                  isDark ? 'text-slate-300 group-hover:text-slate-200 transition-colors' : 'text-[#012451]'
+                }`}
+              >
+                {subtitle}
+              </span>
+            ) : (
+              <>
+                <span
+                  className={`text-[7px] sm:text-[8.5px] md:text-[9px] font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase leading-none whitespace-nowrap font-sans ${
+                    isDark ? 'text-slate-300 group-hover:text-slate-200 transition-colors' : 'text-[#012451]'
+                  }`}
+                >
+                  KONSTRUKCJE STALOWE
+                </span>
+                <span className="text-[#f36212] font-black text-[7.5px] sm:text-[9px] leading-none px-0.5 select-none">
+                  |
+                </span>
+                <span
+                  className={`text-[7px] sm:text-[8.5px] md:text-[9px] font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase leading-none whitespace-nowrap font-sans ${
+                    isDark ? 'text-slate-300 group-hover:text-slate-200 transition-colors' : 'text-[#012451]'
+                  }`}
+                >
+                  SERWIS I KONSERWACJA UTB
+                </span>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

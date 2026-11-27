@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'ops' => [
+        'health_token' => (string) env('OPS_HEALTH_TOKEN', ''),
+    ],
+
 ];

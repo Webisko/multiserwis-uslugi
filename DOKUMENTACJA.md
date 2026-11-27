@@ -17,6 +17,8 @@ Kompleksowa dokumentacja systemu dla serwisu marketingowego i ofertowego **Multi
   * **Framework:** Astro 7 (statyczny generator SSG)
   * **Komponenty interaktywne:** React 19 (React Islands / `@astrojs/react`)
   * **Stylowanie:** Tailwind CSS 4 (`@tailwindcss/vite`)
+  * **Identyfikacja wizualna i logo:** Komponent `BrandMark.tsx` z sygnetem 3D (`logo-sygnet-3d.webp`), wektorowym logotypem `MULTISERWIS` (z charakterystycznym pomarańczowym daszkiem litery „T”) oraz nowym oficjalnym claimem `KONSTRUKCJE STALOWE | SERWIS I KONSERWACJA UTB`. Pełne wsparcie dla wariantów Dark (nawigacja i stopka strony) oraz Light (jasne tła, dokumenty: `public/logo-light.svg`).
+  * **Favicon:** Zaktualizowany zestaw ikon bazujący na sygnecie 3D (`favicon.svg`, `favicon-32x32.png`, `favicon-192x192.png`, `apple-touch-icon.png`, `favicon.ico`).
   * **Animacje i ikony:** Framer Motion, Lucide React
   * **Czcionki lokalne:** Oswald (700), Inter (400, 700) w formatach `.woff2` (100% lokalnie, brak Google Fonts)
   * **Język:** TypeScript 5.8
