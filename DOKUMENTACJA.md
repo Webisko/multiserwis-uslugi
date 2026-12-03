@@ -23,8 +23,8 @@ Kompleksowa dokumentacja systemu dla serwisu marketingowego i ofertowego **Multi
   * **Czcionki lokalne:** Oswald (700), Inter (400, 700) w formatach `.woff2` (100% lokalnie, brak Google Fonts)
   * **Język:** TypeScript 5.8
 * **Backend & Panel CMS:**
-  * **Framework:** Laravel 13
-  * **Panel administracyjny:** FilamentPHP v5
+  * **Framework:** Laravel 13 (`v13.45.0`)
+  * **Panel administracyjny:** FilamentPHP v5 (`v5.12.4`) + Livewire `v4.4.11`
   * **Środowisko:** PHP 8.3+ / 8.4+
   * **Baza danych:** SQLite (lokalnie/preview) / MySQL (produkcyjnie)
 * **Analityka i zgodność prawna:**
@@ -221,3 +221,6 @@ Główne tabele i modele (szczegóły w `.antigravity/schema.md`):
     * **Żurawie samochodowe:** Zaktualizowano zakres udźwigu na pełne spektrum **od 30 t do 500 t** (zastępując zawężający zapis 35t–90t we wszystkich warstwach: Astro, React, Filament Eloquent defaults, snapshotach JSON i plikach LLM).
     * **Podesty ruchome:** Usunięto sztuczne ograniczenie wysokościowe `(do 18m)` – podesty nożycowe, przegubowe i teleskopowe prezentowane są w pełnym zakresie roboczym.
     * **Rozszerzenie zakresu UDT:** Wprowadzono do oferty formalne usługi **wykonywania Przeglądów Specjalnych UTB** (obowiązkowych po wyczerpaniu resursu maszyny) oraz **badań nieniszczących NDT w pełnym zakresie (VT, MT, PT, UT)** konstrukcji nośnych i spoin, synchronizując sekcję główną `UdtSection.tsx` oraz podstronę `/udt`.
+  * **Aktualizacja bezpieczeństwa (3 grudnia 2026 r.):**
+    * Podniesiono zależności backendu do **Laravel `v13.45.0`**, **Filament `v5.12.4`** oraz **Livewire `v4.4.11`** (`composer audit`: `0` podatności CVE), wdrożono paczki na serwer `h108.seohost.pl` i potwierdzono status `ok` przez telemetrię `/api/_webisko-health`.
+    * **Testy backendu (`php artisan test`):** **24/24 passed (87 assertions)**.
